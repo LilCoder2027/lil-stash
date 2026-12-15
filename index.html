@@ -728,10 +728,14 @@
       ["Dri1V3n Wild", "https://killedbyapixel.github.io/Drive13K/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6bihPSNrpWUOKuSm34kfECMclHeixHU5L7w&s", "racing"],
       ["DVD Logo Game", "https://aidanspeakss.github.io/dvd-logo-game/", "https://images.seeklogo.com/logo-png/4/1/dvd-logo-png_seeklogo-44518.png", "arcade"],
       ["Eaglercraft", "https://ninjinboys.github.io/eaglecraft/", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/minecraft.svg", "adventure"],
-      ["Eggy Car", "https://supreme-s-alt.github.io/Eggy-car/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD9pU2uryDfUF2zm_U9h3m3kTlYtcilQLrsEw&s", "racing"],
+      ["Eggy Car", "https://supreme-s-alt.github.io/Eggy-car/", "https://static.playgama.com/p-img/pg/eggy-car/big-preview/a1c9ac37765a4699b4c4cd4e24222a03?width=448", "racing"],
       ["Escape Road 2", "https://escape-road-city-2.github.io/", "https://m.media-amazon.com/images/I/41T0f2lRVaL.jpg", "racing"],
       ["Escape Road 3", "https://giogotaura55-boop.github.io/Escape-Road-map-/", "https://store-images.s-microsoft.com/image/apps.45994.14508553358046994.5f750958-8247-4d67-bad3-91e675b96a47.f5d5e216-d67d-4e7a-9a03-1fd6c2390a11?h=102", "racing"],
       ["Fireboy and Watergirl", "https://lilcoder26.github.io/Fireboy-and-Watergirl/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcXceE-dNxpuZDMT94EjbiWV_PCwJqpsI5MQ&s", "action"],
+      ["Five Nights at Freddy's", "https://lilcoder26.github.io/fafn/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu8nMnwYbJc_0zuX5U0gIqTeMKGdXIzCiXkg&s", "action"],
+      ["FNAF 2", "https://lilcoder26.github.io/FNAF2/", "https://content.instructables.com/FJQ/RZIP/I5QN039Z/FJQRZIPI5QN039Z.jpg", "action"],
+      ["FNAF 3", "https://lilcoder26.github.io/FNAF3/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyBzne2EEeZnO59s3BPfsf2sXWsT_3g8AeHw&s", "action"],
+      ["FNAF 4", "https://lilcoder26.github.io/FNAF4/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMfEBZiwL8w1TPOm9pjV7BzeVywGvPjD4lNQ&s", "action"],
       ["Fruit Ninja", "https://lilcoder26.github.io/FruitNinja/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxrOsTGE0--_-TAQ__7UZ86nkK5SplFjblWQ&s", "arcade"],
       ["Geometry Dash Breeze", "https://lilcoder26.github.io/Geometry/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPUnf7eng2ZpgWfETYOAoJ8B-zYkN5p-ObGw&s", "arcade"],
       ["Geometry Dash Lite", "https://mecanixcreations.github.io/GeometryDashLite-unity-web/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/geometry_dash.png", "arcade"],
@@ -867,13 +871,10 @@
       previousFocus = null;
     }
 
-    /*
-      Open a blank tab synchronously from the button click, then place
-      a full-window iframe inside it. This mirrors the working example.
-    */
     document.getElementById("open-fullscreen").addEventListener("click", () => {
       if (!currentGameUrl) return;
 
+      // Open the blank tab synchronously from the click, then add the game iframe.
       const win = window.open("about:blank", "_blank");
 
       if (!win) {
@@ -896,7 +897,6 @@
 
         win.document.body.appendChild(frame);
       } catch {
-        // Fallback if the browser does not allow writing to the blank tab.
         win.location.href = currentGameUrl;
       }
     });
