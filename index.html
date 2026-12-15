@@ -292,12 +292,15 @@
     }
 
     .vote-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 9px 16px;
       border: 1px solid var(--lime);
       border-radius: 10px;
       background: rgba(201, 255, 56, .08);
       color: var(--lime);
-      cursor: pointer;
+      text-decoration: none;
       transition: background .18s ease, color .18s ease;
     }
 
@@ -326,7 +329,6 @@
       border-radius: 12px;
       background: #080b10;
       box-shadow: 0 5px 16px rgba(0, 0, 0, .35);
-      cursor: pointer;
       transition: transform .2s ease, box-shadow .2s ease;
     }
 
@@ -337,11 +339,6 @@
     .game-item:hover {
       transform: translateY(-4px) scale(1.025);
       box-shadow: 0 12px 26px rgba(0, 0, 0, .42);
-    }
-
-    .game-item:focus-visible {
-      outline: 2px solid var(--card-accent);
-      outline-offset: 3px;
     }
 
     .game-item[hidden] { display: none; }
@@ -365,25 +362,42 @@
       line-height: 1.2;
     }
 
+    .game-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 8px 9px;
+    }
+
+    .play-game-button, .game-favorite {
+      min-height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .play-game-button {
+      flex: 1;
+      border: 1px solid var(--cyan);
+      background: rgba(85, 237, 255, .1);
+      color: var(--cyan);
+    }
+
+    .play-game-button:hover {
+      background: var(--cyan);
+      color: #11101a;
+    }
+
     .game-favorite {
-      position: absolute;
-      z-index: 2;
-      top: 8px;
-      right: 8px;
-      display: grid;
-      width: 36px;
-      height: 36px;
-      place-items: center;
+      width: 42px;
       border: 1px solid rgba(255, 255, 255, .45);
-      border-radius: 50%;
       background: rgba(16, 16, 24, .88);
       color: #fff;
-      cursor: pointer;
       font: 700 23px/1 sans-serif;
     }
 
     .game-favorite[aria-pressed="true"] { color: var(--yellow); }
-    .game-favorite:hover { transform: scale(1.12); }
+    .game-favorite:hover { transform: scale(1.08); }
 
     .content-panel {
       width: min(1000px, 92%);
@@ -481,7 +495,11 @@
     #viewer-title { margin: 0; color: var(--lime); font-size: 1.4rem; }
     .viewer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .viewer-actions button {
+    .viewer-actions button,
+    .viewer-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       min-height: 40px;
       padding: 8px 15px;
       border: 1px solid var(--cyan);
@@ -489,9 +507,11 @@
       background: var(--cyan);
       color: #11101a;
       cursor: pointer;
+      text-decoration: none;
     }
 
-    .viewer-actions button:hover {
+    .viewer-actions button:hover,
+    .viewer-link:hover {
       border-color: var(--lime);
       background: var(--lime);
     }
@@ -594,12 +614,13 @@
         <button class="filter-button" type="button" data-category="puzzle" aria-pressed="false">Puzzle</button>
         <button class="filter-button" type="button" data-category="sports" aria-pressed="false">Sports</button>
         <button class="filter-button" type="button" data-category="adventure" aria-pressed="false">Adventure</button>
+        <button class="filter-button" type="button" data-category="simulation" aria-pressed="false">Simulation</button>
         <button class="filter-button favorites-filter" type="button" data-category="favorites" aria-pressed="false">★ Favorites</button>
       </div>
 
       <div class="grid-meta">
         <span id="game-count" role="status" aria-live="polite"></span>
-        <button id="vote-button" class="vote-button" type="button">Game vote ↗</button>
+        <a class="vote-button" href="https://forms.gle/EX4ca1BmsJTZAuBd8" target="_blank" rel="noopener noreferrer">Game vote ↗</a>
       </div>
 
       <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
@@ -673,20 +694,19 @@
     </section>
   </main>
 
-  <section id="game-viewer" hidden aria-label="Game viewer" aria-modal="true" role="dialog">
+  <section id="game-viewer" hidden aria-labelledby="viewer-title" aria-modal="true" role="dialog">
     <div class="viewer-header">
       <h2 id="viewer-title">Game</h2>
       <div class="viewer-actions">
         <button id="open-fullscreen" type="button">Open Fullscreen</button>
-        <button id="schoology-button" type="button">Open Schoology</button>
+        <a class="viewer-link" href="https://centennial.schoology.com/home" target="_blank" rel="noopener noreferrer">Open Schoology</a>
         <button id="close-game" type="button">Close ✕</button>
       </div>
     </div>
-    <iframe id="game-frame" title="Game" allow="fullscreen; autoplay; gamepad" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="game-frame" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </section>
 
   <script>
-    // Each game: [name, game URL, thumbnail URL, category]
     const games = [
       ["1v1 lol", "https://brodyfong8.github.io/1v1/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlXTydZm8ciOshr8UNm_7mLE9lH-0hJzOllQ&s", "action"],
       ["A Small World Cup", "https://lilcoder26.github.io/a-small-world-cup/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaImDeubEMFJULHhoWzjiC31UkfuqQ3r6o9jQpB6Imhg&s", "sports"],
@@ -698,7 +718,7 @@
       ["Boxing Random", "https://lilcoder26.github.io/BoxingRandom/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRJ-EhCUohpgApgyXcz2VMuzdoSYOSM3F2Pg&s", "sports"],
       ["Brawl Stars", "https://brodyfong8.github.io/Brawl-Simulator-3D/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsJvd8ydXr8FzKyCO_JZr4zrxWIc2gYEqAfg&s", "action"],
       ["Candy Crush", "https://brodyfong8.github.io/CandyCrush/", "https://icons.appfigures.com/213666962/100.webp", "puzzle"],
-       ["Cookie Clicker", "https://lilcoder26.github.io/cookie-clicker/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWCDW6OK6KjNh7xJ0gMgPe5iFYgfX3d87V8A&s", "arcade"],
+      ["Cookie Clicker", "https://lilcoder26.github.io/cookie-clicker/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWCDW6OK6KjNh7xJ0gMgPe5iFYgfX3d87V8A&s", "arcade"],
       ["Clash Royale", "https://brodyfong8.github.io/Clash-Royale-Clone-1/", "https://banner2.cleanpng.com/lnd/20241221/hb/8ce29766430c91c12283f4b6e692a3.webp", "action"],
       ["Crossy Road", "https://brodyfong8.github.io/thecrossyroad/", "https://upload.wikimedia.org/wikipedia/en/7/71/Crossy_Road_icon.jpeg", "arcade"],
       ["Dino Game", "https://chrisdothtml.github.io/chrome-dino/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/dino_game.png", "arcade"],
@@ -708,25 +728,19 @@
       ["Dri1V3n Wild", "https://killedbyapixel.github.io/Drive13K/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6bihPSNrpWUOKuSm34kfECMclHeixHU5L7w&s", "racing"],
       ["DVD Logo Game", "https://aidanspeakss.github.io/dvd-logo-game/", "https://images.seeklogo.com/logo-png/4/1/dvd-logo-png_seeklogo-44518.png", "arcade"],
       ["Eaglercraft", "https://ninjinboys.github.io/eaglecraft/", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/minecraft.svg", "adventure"],
-      ["Eggy Car", "https://supreme-s-alt.github.io/Eggy-car/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD9pU2uryDfUF2zm_Uh9m3kTlYtcilQLrsEw&s", "racing"],
+      ["Eggy Car", "https://supreme-s-alt.github.io/Eggy-car/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD9pU2uryDfUF2zm_U9h3m3kTlYtcilQLrsEw&s", "racing"],
       ["Escape Road 2", "https://escape-road-city-2.github.io/", "https://m.media-amazon.com/images/I/41T0f2lRVaL.jpg", "racing"],
       ["Escape Road 3", "https://giogotaura55-boop.github.io/Escape-Road-map-/", "https://store-images.s-microsoft.com/image/apps.45994.14508553358046994.5f750958-8247-4d67-bad3-91e675b96a47.f5d5e216-d67d-4e7a-9a03-1fd6c2390a11?h=102", "racing"],
       ["Fireboy and Watergirl", "https://lilcoder26.github.io/Fireboy-and-Watergirl/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcXceE-dNxpuZDMT94EjbiWV_PCwJqpsI5MQ&s", "action"],
-      ["Five Nights at Freddy's", "https://lilcoder26.github.io/fafn/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSu8nMnwYbJc_0zuX5U0gIqTeMKGdXIzCiXkg&s", "action"],
-      ["FNAF 2", "https://lilcoder26.github.io/FNAF2/", "https://content.instructables.com/FJQ/RZIP/I5QN039Z/FJQRZIPI5QN039Z.jpg", "action"],
-      ["FNAF 3", "https://lilcoder26.github.io/FNAF3/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyBzne2EEeZnO59s3BPfsf2sXWsT_3g8AeHw&s", "action"],
-      ["FNAF 4", "https://lilcoder26.github.io/FNAF4/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMfEBZiwL8w1TPOm9pjV7BzeVywGvPjD4lNQ&s", "action"],
       ["Fruit Ninja", "https://lilcoder26.github.io/FruitNinja/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxrOsTGE0--_-TAQ__7UZ86nkK5SplFjblWQ&s", "arcade"],
       ["Geometry Dash Breeze", "https://lilcoder26.github.io/Geometry/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPUnf7eng2ZpgWfETYOAoJ8B-zYkN5p-ObGw&s", "arcade"],
       ["Geometry Dash Lite", "https://mecanixcreations.github.io/GeometryDashLite-unity-web/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/geometry_dash.png", "arcade"],
-
       ["Henry Stickmin: Breaking the Bank", "https://jackamoe9380.github.io/henry-stickmin-breaking-the-bank/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbVld9b3WeExcBf8Aszloe98Ul0MmSneZgaw&s", "adventure"],
       ["Henry Stickmin: Escaping the Prison", "https://lilcoder26.github.io/Henry-stickman-collection/escaping-the-prison/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkOgV4RH902vXnpW05NNhbutssEGZ1CPi8fg&s", "adventure"],
       ["Henry Stickmin: Stealing the Diamond", "https://lilcoder26.github.io/StealingTheDiamond/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6Rd8JcHJiEwM_bC_ljx3b9BAh8wMc2ALnLg&s", "adventure"],
       ["Henry Stickmin: Infiltrating the Airship", "https://lilcoder26.github.io/henry-stickman-infiltrating-the-airship/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs8U93byN3xbt4HWQrzDwhhTsxSGGSXJ-RAQ&s", "adventure"],
       ["Henry Stickmin: Fleeing the Complex", "https://lilcoder26.github.io/henry-stickman-fleeing-the-complex/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvK_HMjkOF-RntnGw3tTL3fX9uaL62Go29GQ&s", "adventure"],
-
-      ["Idle Breakout", "https://lilcoder26.github.io/IdleBreakout/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJVRvanf31Ua1VsOViM3c8AGzdB8a_5YQofQ&s", "puzzle"],
+      ["Idle Breakout", "https://lilcoder26.github.io/IdleBreakout/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJVRvanf31Ua1VsOViM3c8AGzdB8a_5YQofQ&s", "arcade"],
       ["Infinite Craft", "https://brodyfong8.github.io/Infinite-Craft/", "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/infinite-craft.svg", "puzzle"],
       ["Krillion", "https://kamilgm.github.io/Krillion/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToEIcQrWDacRWxFN1Hu2S0oME1le_Zrg4K9A&s", "puzzle"],
       ["Level Devil", "https://taha309.github.io/LevelDevil/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/level_devil.png", "arcade"],
@@ -736,7 +750,6 @@
       ["Pac-Man", "https://masonicgit.github.io/pacman/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/pacman.png", "arcade"],
       ["PolyTrack", "https://lilcoder26.github.io/polytrack/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNUiwU-qb29ib_T9ON3jZCvwKd56ZWpGiNtA&s", "racing"],
       ["Retro Bowl", "https://jamesleed119-lgtm.github.io/retro-bowl/", "https://upload.wikimedia.org/wikipedia/en/b/bf/Retro_Bowl_cover.png", "sports"],
-
       ["Soccer Random", "https://lilcoder26.github.io/SoccerRandom/", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQck_ZIXIauMAhdbAIfG34PYpmcf180j_ze9g&s", "sports"],
       ["Space Waves", "https://brodyfong8.github.io/Spacewaves/", "https://avatars.githubusercontent.com/u/202609678?v=4", "arcade"],
       ["Subway Surfers", "https://martinmmcyt.github.io/subway-surfers-classic/", "https://cdn.jsdelivr.net/gh/arcade-v/images/games/subway_surfer.png", "action"],
@@ -788,7 +801,8 @@
 
     function loadFavorites() {
       try {
-        return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]"));
+        const value = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+        return new Set(Array.isArray(value) ? value : []);
       } catch {
         return new Set();
       }
@@ -800,7 +814,7 @@
       try {
         localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
       } catch {
-        // Favorites remain usable during this session.
+        // Favorites remain usable for this session.
       }
     }
 
@@ -846,47 +860,75 @@
       document.body.classList.remove("viewer-open");
       currentGameUrl = "";
 
-      if (previousFocus && typeof previousFocus.focus === "function") {
+      if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === "function") {
         previousFocus.focus();
       }
 
       previousFocus = null;
     }
 
-    // Open about:blank synchronously from the button click, then load the game.
+    /*
+      Open a blank tab synchronously from the button click, then place
+      a full-window iframe inside it. This mirrors the working example.
+    */
     document.getElementById("open-fullscreen").addEventListener("click", () => {
       if (!currentGameUrl) return;
 
-      const newTab = window.open("about:blank", "_blank");
+      const win = window.open("about:blank", "_blank");
 
-      if (!newTab) {
-        alert("Your browser blocked the new tab. Allow pop-ups for this site and try again.");
+      if (!win) {
+        alert("Please allow pop-ups to open the game.");
         return;
       }
 
-      newTab.location.href = currentGameUrl;
+      try {
+        win.document.title = `${viewerTitle.textContent} - Lil Stash`;
+        win.document.body.style.cssText =
+          "margin:0;width:100vw;height:100vh;overflow:hidden;background:#000";
+
+        const frame = win.document.createElement("iframe");
+        frame.src = currentGameUrl;
+        frame.title = viewerTitle.textContent || "Game";
+        frame.allow = "fullscreen; autoplay; gamepad";
+        frame.allowFullscreen = true;
+        frame.style.cssText =
+          "display:block;width:100%;height:100%;border:0;background:#000";
+
+        win.document.body.appendChild(frame);
+      } catch {
+        // Fallback if the browser does not allow writing to the blank tab.
+        win.location.href = currentGameUrl;
+      }
     });
 
     closeGameButton.addEventListener("click", closeGame);
 
-    document.getElementById("schoology-button").addEventListener("click", () => {
-      window.open(
-        "https://centennial.schoology.com/home",
-        "_blank",
-        "noopener,noreferrer"
-      );
-    });
-
-    document.getElementById("vote-button").addEventListener("click", () => {
-      window.open(
-        "https://forms.gle/EX4ca1BmsJTZAuBd8",
-        "_blank",
-        "noopener,noreferrer"
-      );
-    });
-
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !gameViewer.hidden) closeGame();
+      if (gameViewer.hidden) return;
+
+      if (event.key === "Escape") {
+        closeGame();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = [...gameViewer.querySelectorAll(
+          'button, a[href], iframe, [tabindex]:not([tabindex="-1"])'
+        )].filter(element => !element.disabled && element.offsetParent !== null);
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     function updateFavoriteButton(button, isFavorite, gameName) {
@@ -904,7 +946,7 @@
     function categoryMatches(category, selected, gameName) {
       if (selected === "all") return true;
       if (selected === "favorites") return favorites.has(gameName);
-      return category.toLowerCase() === selected;
+      return category === selected;
     }
 
     for (const [name, url, imageUrl, category] of games) {
@@ -912,18 +954,35 @@
       card.className = "game-item";
       card.dataset.gameName = name.toLowerCase();
       card.dataset.category = category.toLowerCase();
-      card.tabIndex = 0;
-      card.setAttribute("role", "button");
-      card.setAttribute("aria-label", `Play ${name}`);
+      card.dataset.gameTitle = name;
+
+      const image = document.createElement("img");
+      image.className = "game-thumbnail";
+      image.src = imageUrl;
+      image.alt = "";
+      image.loading = "lazy";
+      image.onerror = () => { image.hidden = true; };
+
+      const label = document.createElement("span");
+      label.className = "game-name";
+      label.textContent = name;
+
+      const actions = document.createElement("div");
+      actions.className = "game-card-actions";
+
+      const playButton = document.createElement("button");
+      playButton.type = "button";
+      playButton.className = "play-game-button";
+      playButton.textContent = "Play";
+      playButton.setAttribute("aria-label", `Play ${name}`);
+      playButton.addEventListener("click", () => openGame(name, url, playButton));
 
       const favoriteButton = document.createElement("button");
       favoriteButton.type = "button";
       favoriteButton.className = "game-favorite";
       updateFavoriteButton(favoriteButton, favorites.has(name), name);
 
-      favoriteButton.addEventListener("click", event => {
-        event.stopPropagation();
-
+      favoriteButton.addEventListener("click", () => {
         if (favorites.has(name)) favorites.delete(name);
         else favorites.add(name);
 
@@ -932,34 +991,8 @@
         filterGames();
       });
 
-      const image = document.createElement("img");
-      image.className = "game-thumbnail";
-      image.src = imageUrl;
-      image.alt = `${name} thumbnail`;
-      image.loading = "lazy";
-      image.onerror = () => {
-        image.hidden = true;
-      };
-
-      const label = document.createElement("span");
-      label.className = "game-name";
-      label.textContent = name;
-
-      card.append(favoriteButton, image, label);
-
-      card.addEventListener("click", () => {
-        openGame(name, url, card);
-      });
-
-      card.addEventListener("keydown", event => {
-        if (event.target !== card) return;
-
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openGame(name, url, card);
-        }
-      });
-
+      actions.append(playButton, favoriteButton);
+      card.append(image, label, actions);
       grid.appendChild(card);
     }
 
@@ -968,12 +1001,11 @@
       let visibleCount = 0;
 
       for (const card of grid.querySelectorAll(".game-item")) {
-        const name = card.querySelector(".game-name").textContent;
         const matchesSearch = card.dataset.gameName.includes(search);
         const matchesCategory = categoryMatches(
           card.dataset.category,
           selectedCategory,
-          name
+          card.dataset.gameTitle
         );
         const visible = matchesSearch && matchesCategory;
 
@@ -986,7 +1018,9 @@
 
       searchStatus.hidden = visibleCount > 0;
 
-      if (search) {
+      if (visibleCount > 0) {
+        searchStatus.textContent = "";
+      } else if (search) {
         searchStatus.textContent =
           `No games found for “${searchInput.value.trim()}” in this category.`;
       } else if (selectedCategory === "favorites") {
@@ -1020,17 +1054,22 @@
       const query = searchInput.value.trim().toLowerCase();
       if (!query) return;
 
-      const match = games.find(([name]) => name.toLowerCase().includes(query));
+      const matchCard = [...grid.querySelectorAll(".game-item")]
+        .find(card => !card.hidden && card.dataset.gameName.includes(query));
 
-      if (!match) {
+      if (!matchCard) {
         filterGames();
         return;
       }
 
-      const card = [...grid.querySelectorAll(".game-item")]
-        .find(item => item.dataset.gameName === match[0].toLowerCase());
+      const game = games.find(([name]) =>
+        name.toLowerCase() === matchCard.dataset.gameName
+      );
 
-      openGame(match[0], match[1], card || searchInput);
+      if (game) {
+        const playButton = matchCard.querySelector(".play-game-button");
+        openGame(game[0], game[1], playButton);
+      }
     });
 
     filterGames();
